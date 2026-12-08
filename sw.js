@@ -1,4 +1,4 @@
-const V='ski-f31ccedf45',F=['./','dog-180.png','dog-192.png','dog-512.png','dog-maskable.png','game.js','index.html','manifest.webmanifest','three.min.js'];
+const V='ski-9b623a1061',F=['./','dog-180.png','dog-192.png','dog-512.png','dog-maskable.png','game.js','index.html','manifest.webmanifest','three.min.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(F.map(f=>fetch(f+'?v='+V,{cache:'reload'}).then(r=>{if(!r.ok)throw f;return c.put(f,r)})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('ski-')&&n!=='ski-fonts'&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const own=new URL(e.request.url).origin===location.origin;if(!own&&!/fonts\.(googleapis|gstatic)\.com/.test(e.request.url))return;e.respondWith(caches.match(e.request,{ignoreSearch:own}).then(r=>r||fetch(e.request).then(n=>{if(!own){const c=n.clone();caches.open('ski-fonts').then(k=>k.put(e.request,c))}return n})))});
