@@ -69,6 +69,13 @@ p{margin:0}
 #peak{position:absolute;left:0;top:0;background:var(--ink);color:#fff;border-radius:6px;padding:5px 12px 6px;text-align:center;pointer-events:none;white-space:nowrap;line-height:1.2}
 #peak b{display:block;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 #peak span{font-size:14px}
+#race{position:absolute;left:12px;top:12px;width:min(290px,calc(100% - 24px));background:#0d2f55eb;color:#fff;border-radius:10px;padding:10px 14px 12px;pointer-events:none;font-size:15px}
+#race h3{font-size:22px}
+#race p{margin:2px 0 6px;font-size:16px}
+#race div{display:grid;grid-template-columns:18px minmax(0,1fr) auto 62px;gap:8px;border-top:1px solid #ffffff2e;padding:3px 0;white-space:nowrap}
+#race div span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
+#race div b{text-align:right;font-variant-numeric:tabular-nums}
+#race .first{color:#ffd21f}
 #toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;font-size:15px;text-align:center;transition:opacity .3s;pointer-events:none}
 #toast:empty{opacity:0}
 #guest{position:absolute;left:14px;bottom:14px;width:min(300px,calc(100% - 28px));background:#fff;border-radius:10px;padding:12px 52px 14px 16px}
@@ -170,6 +177,7 @@ p{margin:0}
     <canvas id="gl" aria-label="The mountain. Drag to turn, pinch or scroll to zoom in on a spot, double-click to fly there, tap a skier to follow them, or a mountain for its name."></canvas>
     <div id="signs"></div>
     <div id="peak" hidden><b id="peak-name"></b><span id="peak-m"></span></div>
+    <div id="race" hidden></div>
     <div id="toast" role="status"></div>
     <div id="views"><button class="btn" id="skip" hidden></button><button class="btn" id="side-btn" hidden></button><button class="btn" id="whole" hidden>Whole mountain</button></div>
     <div id="guest" hidden><button class="x" id="unpick" aria-label="Stop following">×</button><h3 id="gname"></h3><p class="note" id="gskill"></p><p id="gthought"></p><div class="meter"><i id="gmood"></i></div></div>
