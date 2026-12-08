@@ -69,6 +69,7 @@ p{margin:0}
 #peak{position:absolute;left:0;top:0;background:var(--ink);color:#fff;border-radius:6px;padding:5px 12px 6px;text-align:center;pointer-events:none;white-space:nowrap;line-height:1.2}
 #peak b{display:block;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 #peak span{font-size:14px}
+#place{display:none;position:absolute;left:12px;top:14px;background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:17px;pointer-events:none}
 #jobs{position:absolute;left:12px;top:64px;width:min(340px,calc(100% - 24px));display:grid;gap:6px}
 #jobs>div{background:#fff;border-left:6px solid var(--red);border-radius:8px;padding:6px 10px 8px;box-shadow:0 1px 4px #0d2f5566}
 #jobs .what{padding:4px 0;font-weight:600;text-align:left;font-size:15px;min-height:30px}
@@ -144,6 +145,7 @@ p{margin:0}
 #app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
 #bar{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px 10px}
 #bar h1{display:none}
+#place:not([hidden]){display:block}
 #bar .speed{grid-column:1/4;display:grid;grid-template-columns:repeat(4,1fr)}
 #mute{width:100%;height:44px}
 #bar .speed button{width:100%;height:40px}
@@ -172,7 +174,7 @@ p{margin:0}
 </style><div class="cap t"></div><div class="cap b"></div><div id="updating" hidden></div>
 <div id="app">
   <header id="bar">
-    <h1>La Rosière</h1>
+    <h1 id="title">La Rosière</h1>
     <div class="stat"><b id="cash"></b><span id="why">Cash</span></div>
     <div class="stat"><b id="rep"></b><span>Rating / 10</span></div>
     <div class="stat"><b id="count"></b><span>On the hill</span></div>
@@ -187,6 +189,7 @@ p{margin:0}
     <canvas id="gl" aria-label="The mountain. Drag to turn, pinch or scroll to zoom in on a spot, double-click to fly there, tap a skier to follow them, or a mountain for its name."></canvas>
     <div id="signs"></div>
     <div id="peak" hidden><b id="peak-name"></b><span id="peak-m"></span></div>
+    <div id="place">La Rosière</div>
     <div id="jobs" hidden></div>
     <div id="race" hidden></div>
     <div id="toast" role="status"></div>
