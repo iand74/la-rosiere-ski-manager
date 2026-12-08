@@ -69,7 +69,7 @@ p{margin:0}
 #peak{position:absolute;left:0;top:0;background:var(--ink);color:#fff;border-radius:6px;padding:5px 12px 6px;text-align:center;pointer-events:none;white-space:nowrap;line-height:1.2}
 #peak b{display:block;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 #peak span{font-size:14px}
-#place{display:none;position:absolute;left:12px;top:14px;background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:17px;pointer-events:none}
+#place{display:none;position:absolute;left:12px;top:14px;background:var(--rc,var(--ink));color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:17px;pointer-events:none}
 #jobs{position:absolute;left:12px;top:64px;width:min(340px,calc(100% - 24px));display:grid;gap:6px}
 #jobs>div{background:#fff;border-left:6px solid var(--red);border-radius:8px;padding:6px 10px 8px;box-shadow:0 1px 4px #0d2f5566}
 #jobs .what{padding:4px 0;font-weight:600;text-align:left;font-size:15px;min-height:30px}
@@ -80,6 +80,17 @@ p{margin:0}
 #jobs p{font-size:14px;background:#fff;border-radius:8px;padding:4px 10px;width:max-content}
 .acts2{display:flex;gap:6px}
 .acts2 .btn{padding:0 10px}
+.lr{--rc:#b3202a;--rt:#fdf1f0}.lt{--rc:#11704a;--rt:#eef8f2}.la{--rc:#1257b0;--rt:#edf4fd}
+.resort{margin-top:10px;border-radius:10px;overflow:hidden;background:var(--rt)}
+.fold{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 14px;background:var(--rc);color:#fff;text-align:left;font-size:18px}
+.fold span{flex:1;text-align:right;font-size:14px}
+.fold .alert{font-weight:700;color:#ffe27a}
+.fold::after{content:'';width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+.fold[aria-expanded=true]::after{transform:rotate(225deg) translate(-2px,-2px)}
+.folds:not([hidden]){padding:2px 12px 10px}
+.folds .btn:not(.go):not(.on){background:#fff}
+.folds>:last-child{border-bottom:0}
+#panel .area{margin-top:14px;font-size:17px}
 #race{position:absolute;left:12px;top:12px;width:min(290px,calc(100% - 24px));background:#0d2f55eb;color:#fff;border-radius:10px;padding:10px 14px 12px;pointer-events:none;font-size:15px}
 #race h3{font-size:22px}
 #race p{margin:2px 0 6px;font-size:16px}
