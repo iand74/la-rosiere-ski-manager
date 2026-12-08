@@ -69,6 +69,16 @@ p{margin:0}
 #peak{position:absolute;left:0;top:0;background:var(--ink);color:#fff;border-radius:6px;padding:5px 12px 6px;text-align:center;pointer-events:none;white-space:nowrap;line-height:1.2}
 #peak b{display:block;font:700 20px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
 #peak span{font-size:14px}
+#jobs{position:absolute;left:12px;top:64px;width:min(340px,calc(100% - 24px));display:grid;gap:6px}
+#jobs>div{background:#fff;border-left:6px solid var(--red);border-radius:8px;padding:6px 10px 8px;box-shadow:0 1px 4px #0d2f5566}
+#jobs .what{padding:4px 0;font-weight:600;text-align:left;font-size:15px;min-height:30px}
+#jobs span{display:flex;flex-wrap:wrap;gap:6px}
+#jobs .btn{min-height:40px;padding:0 10px;font-size:14px}
+#jobs .meter{margin:2px 0 4px}
+#jobs .meter i{background:#f5b800}
+#jobs p{font-size:14px;background:#fff;border-radius:8px;padding:4px 10px;width:max-content}
+.acts2{display:flex;gap:6px}
+.acts2 .btn{padding:0 10px}
 #race{position:absolute;left:12px;top:12px;width:min(290px,calc(100% - 24px));background:#0d2f55eb;color:#fff;border-radius:10px;padding:10px 14px 12px;pointer-events:none;font-size:15px}
 #race h3{font-size:22px}
 #race p{margin:2px 0 6px;font-size:16px}
@@ -164,7 +174,7 @@ p{margin:0}
   <header id="bar">
     <h1>La Rosière</h1>
     <div class="stat"><b id="cash"></b><span id="why">Cash</span></div>
-    <div class="stat"><b id="rep"></b><span>Rating</span></div>
+    <div class="stat"><b id="rep"></b><span>Rating / 10</span></div>
     <div class="stat"><b id="count"></b><span>On the hill</span></div>
     <div class="stat"><b id="clock"></b><span id="day"></span></div>
     <div class="speed" id="speed" role="group" aria-label="Game speed">
@@ -177,6 +187,7 @@ p{margin:0}
     <canvas id="gl" aria-label="The mountain. Drag to turn, pinch or scroll to zoom in on a spot, double-click to fly there, tap a skier to follow them, or a mountain for its name."></canvas>
     <div id="signs"></div>
     <div id="peak" hidden><b id="peak-name"></b><span id="peak-m"></span></div>
+    <div id="jobs" hidden></div>
     <div id="race" hidden></div>
     <div id="toast" role="status"></div>
     <div id="views"><button class="btn" id="skip" hidden></button><button class="btn" id="side-btn" hidden></button><button class="btn" id="whole" hidden>Whole mountain</button></div>
