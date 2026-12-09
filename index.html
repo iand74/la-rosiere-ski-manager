@@ -141,6 +141,23 @@ p{margin:0}
 .fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .fc div{background:var(--tint);border-radius:8px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.25}
 .fc svg{display:block;width:38px;height:34px;margin:0 auto 2px}
+#splash{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:24px;overflow:auto;color:#fff;text-align:center;background:linear-gradient(#0b3a78f7 0%,#0d2f55e6 55%,#0d2f5599 100%);transition:opacity .45s}
+#splash.gone{opacity:0;pointer-events:none}
+.sp-in{width:min(360px,100%);display:grid;justify-items:center;gap:14px;padding-top:env(safe-area-inset-top)}
+#splash .dog{width:140px;height:140px;border-radius:32px;box-shadow:0 8px 30px #0006;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#splash h1{font-size:46px;letter-spacing:.5px}
+#splash h1 span{font-size:30px;color:#9fd0ff}
+#sp-status{min-height:22px;font-size:17px;color:#cfe3f8}
+#sp-status.busy::after{content:'';display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border:2px solid #cfe3f8;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#sp-saved{width:100%;background:#ffffff1f;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}
+#sp-saved b{display:block;font:700 22px "Barlow Condensed","Arial Narrow",sans-serif}
+#sp-btns{width:100%;display:grid;gap:10px}
+#sp-btns .btn{min-height:54px;font-size:19px;border-radius:12px}
+#sp-new{background:#ffffff26;color:#fff}
+#sp-ver{font-size:13px;color:#9fb8d3;min-height:18px}
+@media(prefers-reduced-motion:reduce){#splash .dog,#sp-status.busy::after{animation:none}}
 #veil{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0d2f5573;overflow:auto;z-index:5}
 [hidden]{display:none!important}
 #card{background:#fff;border-radius:14px;width:min(430px,100%);padding:24px}
@@ -179,10 +196,9 @@ p{margin:0}
 </head>
 <body>
 <style>
-#updating{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#0d2f55;color:#fff;font:700 24px "Barlow Condensed","Arial Narrow",sans-serif}
 .cap{display:none;position:fixed;left:0;right:0;background-color:#0d2f55;z-index:21}
 @media(display-mode:standalone) and (pointer:coarse){.cap{display:block}.cap.t{top:0;height:calc(env(safe-area-inset-top) + 6px)}.cap.b{bottom:0;height:max(4px,env(safe-area-inset-bottom))}}
-</style><div class="cap t"></div><div class="cap b"></div><div id="updating" hidden></div>
+</style><div class="cap t"></div><div class="cap b"></div>
 <div id="app">
   <header id="bar">
     <h1 id="title">La Rosière</h1>
@@ -217,6 +233,50 @@ p{margin:0}
       <div id="p-money"><section><h2>Day ticket <span id="pval"></span></h2><input type="range" id="price" min="10" max="160" step="1" aria-label="Day ticket price in euros"><p class="note" id="pnote"></p></section><div id="m-rest"></div></div>
     </div>
   </aside>
+</div>
+<div id="splash" role="dialog" aria-modal="true" aria-labelledby="sp-title">
+  <div class="sp-in"><svg class="dog" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4fb8"/><stop offset=".6" stop-color="#3fa0f0"/><stop offset="1" stop-color="#a9dcff"/></linearGradient>
+<linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b1fa8"/><stop offset=".42" stop-color="#f0337a"/><stop offset=".75" stop-color="#ff8a2b"/><stop offset="1" stop-color="#ffd64a"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9702e"/><stop offset="1" stop-color="#93451a"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9f5"/></linearGradient>
+<clipPath id="glass"><path d="M262 398Q512 340 762 398Q806 410 804 460L796 540Q788 602 722 606L622 608Q574 606 550 572Q512 530 474 572Q450 606 402 608L302 606Q236 602 228 540L220 460Q218 410 262 398Z"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#sky)"/>
+<path d="M-20 700 190 330 300 500 380 400 800 1044H-20Z" fill="#e9f3fd"/><path d="M190 330 300 500 260 560 330 760 210 640 230 500Z" fill="#b5d0ea"/>
+<path d="M1044 720 850 300 730 480 660 420 260 1044H1044Z" fill="#f6fbff"/><path d="M850 300 1044 720V1044L900 720 930 540 860 470Z" fill="#b5d0ea"/>
+<!-- shoulders and collar -->
+<path d="M190 1040Q200 850 360 800H664Q824 850 834 1040Z" fill="url(#white)"/>
+<path d="M300 850Q512 960 724 850L738 918Q512 1030 286 918Z" fill="#d3222b"/>
+<!-- ears -->
+<path d="M300 262Q170 250 128 400Q92 560 150 680Q184 736 232 690Q276 620 282 480Z" fill="#6f3413"/>
+<path d="M724 262Q854 250 896 400Q932 560 874 680Q840 736 792 690Q748 620 742 480Z" fill="#5d2a0e"/>
+<!-- head -->
+<path d="M512 158Q700 158 768 320Q812 450 792 600Q772 760 680 830Q600 884 512 884Q424 884 344 830Q252 760 232 600Q212 450 256 320Q324 158 512 158Z" fill="url(#fur)"/>
+<!-- blaze and muzzle -->
+<path d="M512 158Q566 160 566 240L572 420Q590 560 690 610Q772 660 742 760Q700 880 512 892Q324 880 282 760Q252 660 334 610Q434 560 452 420L458 240Q458 160 512 158Z" fill="url(#white)"/>
+<!-- tongue and mouth -->
+<path d="M458 826Q494 816 512 788Q530 816 566 826L564 884Q556 944 512 944Q468 944 460 884Z" fill="#ff6f86"/><path d="M512 818V900" stroke="#d94562" stroke-width="10" stroke-linecap="round"/>
+<path d="M512 736V784M512 784Q474 846 390 818M512 784Q550 846 634 818" fill="none" stroke="#2a1a14" stroke-width="18" stroke-linecap="round"/>
+<path d="M430 660Q512 620 594 660Q612 706 560 742Q512 768 464 742Q412 706 430 660Z" fill="#1d1513"/><path d="M462 664Q502 644 546 658" fill="none" stroke="#7d6f6b" stroke-width="14" stroke-linecap="round"/>
+<!-- goggles -->
+<path d="M212 420 130 392 122 520 214 560ZM812 420 894 392 902 520 810 560Z" fill="#d3222b"/><path d="M126 448 212 482 213 512 124 480ZM898 448 812 482 811 512 900 480Z" fill="#fff"/>
+<path d="M262 398Q512 340 762 398Q806 410 804 460L796 540Q788 602 722 606L622 608Q574 606 550 572Q512 530 474 572Q450 606 402 608L302 606Q236 602 228 540L220 460Q218 410 262 398Z" fill="#10263f" stroke="#10263f" stroke-width="58" stroke-linejoin="round"/>
+<path d="M262 398Q512 340 762 398Q806 410 804 460L796 540Q788 602 722 606L622 608Q574 606 550 572Q512 530 474 572Q450 606 402 608L302 606Q236 602 228 540L220 460Q218 410 262 398Z" fill="url(#lens)" stroke="#fff" stroke-width="14"/>
+<g clip-path="url(#glass)">
+<circle cx="640" cy="462" r="44" fill="#fff3b8"/>
+<path d="M180 620 336 440 404 520 470 452 600 620Z" fill="#3b1670"/><path d="M336 440 404 520 372 530 344 500 312 520 292 490ZM470 452 520 516 486 506 464 524 436 488Z" fill="#fff"/>
+<path d="M520 630 700 500 850 640Z" fill="#52209a"/><path d="M700 500 752 548 712 542 690 556 656 532Z" fill="#fff"/>
+<path d="M262 350 360 350 250 620 152 620ZM392 350 424 350 314 620 282 620Z" fill="#fff" opacity=".26"/>
+</g>
+</svg>
+    <h1 id="sp-title">La Rosière<br><span>Ski Manager</span></h1>
+    <p id="sp-status" aria-live="polite">Checking for updates…</p>
+    <div id="sp-saved" hidden></div>
+    <div id="sp-btns" hidden><button class="btn go" id="sp-go"></button><button class="btn" id="sp-new">New game</button></div>
+    <p id="sp-ver"></p>
+  </div>
 </div>
 <div id="veil" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
 <script src="three.min.js"></script>
